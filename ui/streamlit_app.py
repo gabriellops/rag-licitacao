@@ -155,11 +155,22 @@ st.markdown(
     [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) * {
         color: #ffffff !important;
     }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) h1,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) h2,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) h3,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) h4,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) h5,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) h6,
     [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) p,
     [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) li,
     [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) td,
-    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) th {
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) th,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) strong,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) summary {
         color: var(--ink) !important;
+    }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) a {
+        color: var(--green) !important;
     }
 
     /* Hero inicial */
@@ -410,45 +421,47 @@ PERGUNTAS_INICIAIS = [
     "Como posso impugnar um edital?",
 ]
 
+welcome_slot = st.empty()
 conversa_iniciada = any(m["role"] == "user" for m in st.session_state.mensagens)
 if not conversa_iniciada:
-    with st.container(key="licite_welcome"):
-        col_esq, col_dir = st.columns([1.45, 1], gap="large")
-        with col_esq:
-            st.markdown(
-                '<div class="licite-hero-title">Dúvidas sobre<br><span>licitações públicas?</span></div>'
-                '<div class="licite-hero-sub">'
-                "Pergunte sobre leis, prazos, editais e procedimentos. "
-                "Anexe um documento para contextualizar sua pergunta quando precisar."
-                "</div>",
-                unsafe_allow_html=True,
-            )
-        with col_dir:
-            st.markdown(
-                """
-                <div class="licite-base-card">
-                    <div class="licite-base-top">
-                        <span class="licite-base-kicker">NA BASE</span>
-                        <span class="licite-base-badge">§</span>
+    with welcome_slot.container():
+        with st.container(key="licite_welcome"):
+            col_esq, col_dir = st.columns([1.45, 1], gap="large")
+            with col_esq:
+                st.markdown(
+                    '<div class="licite-hero-title">Dúvidas sobre<br><span>licitações públicas?</span></div>'
+                    '<div class="licite-hero-sub">'
+                    "Pergunte sobre leis, prazos, editais e procedimentos. "
+                    "Anexe um documento para contextualizar sua pergunta quando precisar."
+                    "</div>",
+                    unsafe_allow_html=True,
+                )
+            with col_dir:
+                st.markdown(
+                    """
+                    <div class="licite-base-card">
+                        <div class="licite-base-top">
+                            <span class="licite-base-kicker">NA BASE</span>
+                            <span class="licite-base-badge">§</span>
+                        </div>
+                        <div class="licite-base-title">Licitações públicas</div>
+                        <div class="licite-base-item"><span class="licite-base-dot"></span>Legislação de licitações</div>
+                        <div class="licite-base-item"><span class="licite-base-dot"></span>Normas e regulamentos</div>
+                        <div class="licite-base-item"><span class="licite-base-dot"></span>Pareceres e orientações</div>
                     </div>
-                    <div class="licite-base-title">Licitações públicas</div>
-                    <div class="licite-base-item"><span class="licite-base-dot"></span>Legislação de licitações</div>
-                    <div class="licite-base-item"><span class="licite-base-dot"></span>Normas e regulamentos</div>
-                    <div class="licite-base-item"><span class="licite-base-dot"></span>Pareceres e orientações</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+                    """,
+                    unsafe_allow_html=True,
+                )
 
-        st.markdown('<div class="licite-start-label">Se precisar de um ponto de partida</div>', unsafe_allow_html=True)
-        with st.container(key="licite_sugestoes"):
-            for linha in (PERGUNTAS_INICIAIS[:2], PERGUNTAS_INICIAIS[2:]):
-                c1, c2 = st.columns(2, gap="small")
-                for col, q in zip((c1, c2), linha):
-                    with col:
-                        if st.button(q, key=f"sugestao_{PERGUNTAS_INICIAIS.index(q)}", use_container_width=True):
-                            st.session_state.pergunta_sugerida = q
-                            st.rerun()
+            st.markdown('<div class="licite-start-label">Se precisar de um ponto de partida</div>', unsafe_allow_html=True)
+            with st.container(key="licite_sugestoes"):
+                for linha in (PERGUNTAS_INICIAIS[:2], PERGUNTAS_INICIAIS[2:]):
+                    c1, c2 = st.columns(2, gap="small")
+                    for col, q in zip((c1, c2), linha):
+                        with col:
+                            if st.button(q, key=f"sugestao_{PERGUNTAS_INICIAIS.index(q)}", use_container_width=True):
+                                st.session_state.pergunta_sugerida = q
+                                st.rerun()
 
 for msg in st.session_state.mensagens:
     with st.chat_message(msg["role"]):
@@ -473,6 +486,7 @@ if pergunta_clicada or entrada:
         arquivos = list(entrada.files or []) if hasattr(entrada, "files") else []
 
     if texto_usuario or arquivos:
+        welcome_slot.empty()
         avisos, nomes = [], []
         for arq in arquivos:
             nomes.append(arq.name)
@@ -500,8 +514,12 @@ if pergunta_clicada or entrada:
         pergunta_enriquecida = (texto_usuario or PERGUNTA_PADRAO_ANEXO) + _contexto_anexos(st.session_state.docs)
 
         with st.chat_message("assistant"):
-            with st.spinner("Consultando a base documental..."):
-                resultado = responder(pergunta_enriquecida, historico=historico_textual)
+            try:
+                with st.spinner("Consultando a base documental..."):
+                    resultado = responder(pergunta_enriquecida, historico=historico_textual)
+            except Exception as e:
+                st.error(f"Não foi possível concluir a consulta agora ({type(e).__name__}). Tente novamente.")
+                st.stop()
 
             resposta_formatada = _citacoes_para_superscrito(resultado["resposta"])
             st.write_stream(_stream_texto(resposta_formatada))
