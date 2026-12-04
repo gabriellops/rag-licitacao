@@ -120,6 +120,10 @@ st.markdown(
     [data-testid="stChatInput"] textarea::placeholder {
         color: #929d93 !important;
     }
+    [data-testid="stChatInput"] span,
+    [data-testid="stChatInput"] p {
+        color: var(--ink) !important;
+    }
     [data-testid="stChatInput"] button svg {
         color: #516357 !important;
     }
@@ -166,11 +170,47 @@ st.markdown(
     [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) td,
     [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) th,
     [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) strong,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) em,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) span,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) blockquote,
     [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) summary {
         color: var(--ink) !important;
     }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) code {
+        background: #eef4ec !important;
+        color: var(--green-deep) !important;
+    }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) table,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) th,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) td {
+        border-color: #d7e2d3 !important;
+        background: transparent !important;
+    }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) th {
+        background: #f3f7f1 !important;
+    }
     [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) a {
         color: var(--green) !important;
+    }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stExpander"] {
+        border: 1px solid #d7e2d3 !important;
+        border-radius: 10px !important;
+        background: #f7faf5 !important;
+    }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stExpander"] details,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stExpander"] summary,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stExpander"] summary:focus,
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stExpander"] details[open] > summary {
+        background: #f3f7f1 !important;
+        color: var(--ink) !important;
+    }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stExpander"] summary:hover {
+        background: #eaf1e7 !important;
+        color: var(--ink) !important;
+    }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stExpander"] summary svg {
+        color: var(--ink) !important;
+        fill: currentColor !important;
     }
 
     /* Hero inicial */
